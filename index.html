@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undangan Pernikahan: Andreas & Felicia</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Ma+Shan+Zheng&family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --gold: #d4af37;
+        --red: #8b0000;
+        --dark-red: #4a0000;
+        --white: #fffcf5;
+        --cream: #fdf5e6;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: var(--white);
+        color: var(--dark-red);
+        overflow: hidden;
+      } /* Lock scroll initially */
+
+      /* --- COVER SECTION --- */
+      #wedding-cover {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1200")
+            center/cover;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        z-index: 9999;
+        transition: transform 1s ease-in-out;
+        text-align: center;
+      }
+
+      .cover-content h2 {
+        font-family: "Ma Shan Zheng";
+        color: var(--gold);
+        font-size: 4rem;
+        margin-bottom: 10px;
+      }
+      .cover-content h1 {
+        font-family: "Great Vibes", cursive;
+        font-size: 3.5rem;
+        margin: 20px 0;
+      }
+      .cover-content p {
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+      }
+
+      .btn-open {
+        margin-top: 30px;
+        padding: 12px 30px;
+        background: var(--gold);
+        color: var(--dark-red);
+        border: none;
+        border-radius: 50px;
+        font-weight: bold;
+        cursor: pointer;
+        font-family: "Montserrat";
+        transition: 0.3s;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+        }
+        70% {
+          transform: scale(1.05);
+          box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+        }
+      }
+
+      /* --- MAIN CONTENT (Hidden until opened) --- */
+      #main-invitation {
+        opacity: 0;
+        transition: opacity 1s;
+      }
+
+      .hero {
+        height: 80vh;
+        background:
+          linear-gradient(rgba(255, 252, 245, 0.8), rgba(255, 252, 245, 0.8)),
+          url("https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=1200")
+            center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .section {
+        padding: 80px 20px;
+        text-align: center;
+      }
+      .container {
+        max-width: 900px;
+        margin: auto;
+      }
+      .chinese-text {
+        font-family: "Ma Shan Zheng";
+        color: var(--gold);
+        font-size: 3rem;
+      }
+      .section-title {
+        font-family: "Cinzel", serif;
+        font-size: 2rem;
+        color: var(--red);
+        margin-bottom: 50px;
+      }
+
+      /* Couples */
+      .couple-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+      }
+      .couple-card img {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 5px solid var(--gold);
+        object-fit: cover;
+        margin-bottom: 20px;
+      }
+
+      /* Event Box */
+      .event-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      .event-box {
+        background: white;
+        padding: 30px;
+        border: 2px solid var(--gold);
+        border-radius: 15px;
+      }
+
+      /* Music Toggle */
+      #music-control {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--red);
+        color: var(--gold);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 1000;
+        font-size: 1.5rem;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 10px 25px;
+        background: var(--red);
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-top: 15px;
+        border: 1px solid var(--gold);
+      }
+
+      footer {
+        background: var(--dark-red);
+        color: var(--gold);
+        padding: 50px;
+        text-align: center;
+      }
+      .love-rain {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 999;
+      }
+
+      .love {
+        position: absolute;
+        color: #ff4d6d;
+        font-size: 20px;
+        animation: fall linear infinite;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(110vh) scale(1.5);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="love-rain"></div>
+    <audio id="myAudio" loop>
+      <source src="assets/music/ANDMESH.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div id="music-control" onclick="toggleMusic()">
+      <i class="fas fa-music"></i>
+    </div>
+
+    <div id="wedding-cover">
+      <div class="cover-content">
+        <h2 class="chinese-text">囍</h2>
+        <p>The Wedding of</p>
+        <h1>Andreas & Felicia</h1>
+        <p>Sabtu, 18 Juli 2026</p>
+        <button class="btn-open" onclick="openInvitation()">
+          <i class="fas fa-envelope-open-text"></i> Buka Undangan
+        </button>
+      </div>
+    </div>
+
+    <div id="main-invitation">
+      <header class="hero">
+        <div class="container">
+          <h2 class="chinese-text">囍</h2>
+          <h1 style="font-family: &quot;Cinzel&quot;">Andreas & Felicia</h1>
+          <p style="margin-top: 20px; font-style: italic">Markus 10:8-9</p>
+
+          <p style="font-style: italic">
+            "Dan mereka keduanya akan menjadi satu daging, jadi mereka tidak
+            lagi menjadi dua orang, melainkan satu. Oleh karena itu apa yang
+            telah dipersatukan Tuhan, janganlah manusia memisahkan."
+          </p>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Mempelai Berbahagia</h2>
+          <div class="couple-grid">
+            <div class="couple-card">
+              <img src="assets/images/pria.jpeg" alt="Andreas" />
+              <h3>Andreas Wijaya, S.T.</h3>
+              <p>Putra dari Bapak Bambang Wijaya & Ibu Linda Hartono</p>
+              <p style="font-size: 0.8rem">
+                Jl. Magelang KM 5, Sleman, Yogyakarta
+              </p>
+            </div>
+
+            <div class="couple-card">
+              <img src="assets/images/wanita.jpeg" alt="Felicia" />
+              <h3>Felicia Tanubrata, S.E.</h3>
+              <p>Putri dari Bapak Hendra Tanubrata & Ibu Meilani Sulistio</p>
+              <p style="font-size: 0.8rem">
+                Jl. Gejayan, Condongcatur, Yogyakarta
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="background-color: var(--cream)">
+        <div class="container">
+          <h2 class="section-title">Waktu & Lokasi</h2>
+          <div class="event-grid">
+            <div class="event-box">
+              <i
+                class="fas fa-cross"
+                style="font-size: 2rem; margin-bottom: 10px"
+              ></i>
+              <h3>Pemberkatan</h3>
+              <p>09.00 WIB - Selesai</p>
+              <p>GKI Ngupasan, Yogyakarta</p>
+              <a href="https://maps.google.com" target="_blank" class="btn"
+                >Google Maps</a
+              >
+            </div>
+            <div class="event-box">
+              <i
+                class="fas fa-utensils"
+                style="font-size: 2rem; margin-bottom: 10px"
+              ></i>
+              <h3>Resepsi</h3>
+              <p>18.00 WIB - Selesai</p>
+              <p>The Phoenix Hotel Yogyakarta</p>
+              <a href="https://maps.google.com" target="_blank" class="btn"
+                >Google Maps</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Love Story</h2>
+          <p>
+            Pertemuan kami adalah anugerah terindah. Dimulai dari persekutuan
+            gereja di Jogja hingga akhirnya Tuhan menuntun kami ke jenjang
+            pernikahan ini.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" style="background-color: var(--cream)">
+        <div class="container">
+          <h2 class="section-title">Angpao & Ucapan</h2>
+
+          <div class="event-box">
+            <p><b>BCA</b> - 8023456789</p>
+            <p>a.n Andreas Wijaya</p>
+            <button class="btn" onclick="copyRekening()">Salin Rekening</button>
+          </div>
+
+          <div class="event-box" style="margin-top: 20px">
+            <h3>Kirim Ucapan 💌</h3>
+
+            <input
+              type="text"
+              id="nama"
+              placeholder="Nama Anda"
+              style="
+                width: 100%;
+                padding: 10px;
+                margin-top: 10px;
+                border-radius: 5px;
+                border: 1px solid #ccc;
+              "
+            />
+
+            <textarea
+              id="ucapan"
+              placeholder="Tulis ucapan Anda..."
+              style="
+                width: 100%;
+                padding: 10px;
+                margin-top: 10px;
+                border-radius: 5px;
+                border: 1px solid #ccc;
+              "
+            ></textarea>
+
+            <button class="btn" onclick="kirimWhatsApp()">
+              Kirim ke WhatsApp
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <h2 class="chinese-text">谢谢</h2>
+        <p>Sampai Jumpa di Hari Bahagia Kami</p>
+      </footer>
+    </div>
+
+    <script>
+      const audio = document.getElementById("myAudio");
+      const cover = document.getElementById("wedding-cover");
+      const main = document.getElementById("main-invitation");
+      const musicBtn = document.getElementById("music-control");
+
+      function openInvitation() {
+        setInterval(createLove, 300);
+        // Animasi Cover Terangkat
+        cover.style.transform = "translateY(-100%)";
+
+        // Munculkan Konten Utama
+        main.style.opacity = "1";
+        document.body.style.overflow = "auto";
+
+        // Putar Musik
+        audio.play();
+        musicBtn.style.display = "flex";
+
+        // Hilangkan Cover dari DOM setelah animasi selesai agar tidak menghalangi klik
+        setTimeout(() => {
+          cover.style.display = "none";
+        }, 1000);
+      }
+
+      function copyRekening() {
+        navigator.clipboard.writeText("8023456789");
+        alert("Nomor rekening berhasil disalin!");
+      }
+
+      function kirimWhatsApp() {
+        let nama = document.getElementById("nama").value;
+        let ucapan = document.getElementById("ucapan").value;
+
+        if (nama === "" || ucapan === "") {
+          alert("Mohon isi nama dan ucapan terlebih dahulu 🙏");
+          return;
+        }
+
+        let noWa = "6281234567890"; // GANTI dengan nomor kamu (pakai 62 tanpa +)
+
+        let pesan = `Halo Andreas & Felicia 💖
+    
+Nama: ${nama}
+Ucapan: ${ucapan}
+
+Semoga pernikahannya diberkati selalu 🙏`;
+
+        let url = `https://wa.me/${noWa}?text=${encodeURIComponent(pesan)}`;
+
+        window.open(url, "_blank");
+      }
+
+      function createLove() {
+        const loveContainer = document.querySelector(".love-rain");
+
+        const love = document.createElement("div");
+        love.classList.add("love");
+        love.innerHTML = "💖";
+
+        // posisi random horizontal
+        love.style.left = Math.random() * 100 + "vw";
+
+        // ukuran random
+        love.style.fontSize = Math.random() * 20 + 15 + "px";
+
+        // durasi jatuh random
+        love.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+        loveContainer.appendChild(love);
+
+        // hapus setelah selesai
+        setTimeout(() => {
+          love.remove();
+        }, 6000);
+      }
+
+      function toggleMusic() {
+        if (audio.paused) {
+          audio.play();
+          musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+        } else {
+          audio.pause();
+          musicBtn.innerHTML = '<i class="fas fa-play"></i>';
+        }
+      }
+    </script>
+  </body>
+</html>
